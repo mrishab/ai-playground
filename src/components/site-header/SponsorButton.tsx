@@ -1,1 +1,1 @@
-export { SponsorButton, default } from "../navbar/SponsorButton";
+export { SponsorButton } from "../navbar/SponsorButton";

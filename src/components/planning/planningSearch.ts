@@ -1,7 +1,7 @@
 import { PlanningProblem } from "@/data/planningProblems";
 import { ActionStep } from "./planningTypes";
 
-export interface SearchState {
+interface SearchState {
   pos: Record<string, string>; // blockId -> baseId ("table" | blockId)
   holding: string | null;
 }
@@ -59,7 +59,7 @@ export function isGoalContradictory(problem: PlanningProblem): { contradictory: 
   return { contradictory: false };
 }
 
-export function parseInitialState(problem: PlanningProblem): SearchState {
+function parseInitialState(problem: PlanningProblem): SearchState {
   const pos: Record<string, string> = {};
   const blocks = problem.blocks || [];
   for (const b of blocks) {
@@ -87,7 +87,7 @@ export function parseInitialState(problem: PlanningProblem): SearchState {
   return { pos, holding: problem.initial?.holding || null };
 }
 
-export function isSatisfied(state: SearchState, problem: PlanningProblem): boolean {
+function isSatisfied(state: SearchState, problem: PlanningProblem): boolean {
   if (state.holding !== null) return false;
   if (!problem.goal || problem.goal.length === 0) return true;
 

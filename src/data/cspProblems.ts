@@ -23,7 +23,7 @@ export interface CSPProblemMap {
   [problemId: string]: CSPProblem;
 }
 
-export function nqueensConstraints(variables: CSPVariable[]): CSPConstraint[] {
+function nqueensConstraints(variables: CSPVariable[]): CSPConstraint[] {
   const constraints: CSPConstraint[] = [];
   for (let i = 0; i < variables.length; i++) {
     for (let j = i + 1; j < variables.length; j++) {
@@ -50,7 +50,7 @@ export function nqueensConstraints(variables: CSPVariable[]): CSPConstraint[] {
   return constraints;
 }
 
-export function buildCrosswordConstraint(
+function buildCrosswordConstraint(
   var1: CSPVariable,
   var2: CSPVariable,
   idx1: number,

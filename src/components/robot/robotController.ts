@@ -34,7 +34,7 @@ function isSegmentBlocked(
   return false;
 }
 
-export function findNextSensePlanActWaypoint(
+function findNextSensePlanActWaypoint(
   current: { x: number; y: number },
   target: { x: number; y: number },
   walls: RobotWall[],

@@ -1,6 +1,6 @@
 import { ProofNode, SLDStepSnapshot, SubstitutionMap, HornClause } from "./deductionTypes";
 
-export function cloneProofNode(node: ProofNode): ProofNode {
+function cloneProofNode(node: ProofNode): ProofNode {
   return { ...node, children: node.children.map(cloneProofNode) };
 }
 

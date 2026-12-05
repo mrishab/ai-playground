@@ -8,7 +8,7 @@ export function walk(term: string, sub: SubstitutionMap): string {
   return curr;
 }
 
-export function unifyTerms(t1: string, t2: string, sub: SubstitutionMap): SubstitutionMap | null {
+function unifyTerms(t1: string, t2: string, sub: SubstitutionMap): SubstitutionMap | null {
   const u = walk(t1, sub);
   const v = walk(t2, sub);
   if (u === v) return sub;

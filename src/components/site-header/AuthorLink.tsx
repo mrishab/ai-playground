@@ -1,1 +1,1 @@
-export { AuthorLink, default } from "../navbar/AuthorLink";
+export { AuthorLink } from "../navbar/AuthorLink";

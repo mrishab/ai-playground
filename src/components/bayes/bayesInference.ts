@@ -1,1 +1,1 @@
-export { computeBayesBeliefs, computeExactMarginal, computeExactBayesMarginals } from "./bayesEngine";
+export { computeBayesBeliefs } from "./bayesEngine";

@@ -86,5 +86,3 @@ export function computeBayesBeliefs(
   });
   return result;
 }
-
-export { computeBayesBeliefs as computeExactBayesMarginals };

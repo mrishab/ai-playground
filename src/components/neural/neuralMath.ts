@@ -6,7 +6,7 @@ export interface NeuralWeights {
   w_p: [number, number]; b_p: number; prev_dw_p: [number, number]; prev_db_p: number;
 }
 
-export const sigmoid = (x: number) => 1.0 / (1.0 + Math.exp(-Math.max(-15, Math.min(15, x))));
+const sigmoid = (x: number) => 1.0 / (1.0 + Math.exp(-Math.max(-15, Math.min(15, x))));
 export const dSigmoid = (y: number) => y * (1.0 - y);
 
 const rx1 = () => (Math.random() * 2 - 1) * 1.0;

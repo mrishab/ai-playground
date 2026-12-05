@@ -23,5 +23,3 @@ export function SponsorButton() {
     </Button>
   );
 }
-
-export default SponsorButton;

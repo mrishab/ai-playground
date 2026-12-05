@@ -2,7 +2,7 @@ import { BayesNetwork, EvidenceMap, BayesNode } from "@/data/bayesProblems";
 import { computeExactMarginal } from "./bayesEngine";
 import { getCptIndex } from "./bayesCptUtils";
 
-export interface DecisionAlternative {
+interface DecisionAlternative {
   cfg: Record<string, string>;
   label: string;
   eu: number;

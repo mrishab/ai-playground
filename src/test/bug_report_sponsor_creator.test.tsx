@@ -2,15 +2,10 @@ import React, { createRef } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { BugReportBubble } from "../components/feedback/BugReportBubble";
-import BugReportBubbleDefault from "../components/feedback/BugReportBubble";
 import { AuthorLink } from "../components/navbar/AuthorLink";
-import AuthorLinkDefault from "../components/navbar/AuthorLink";
 import { AuthorLink as HeaderAuthorLink } from "../components/site-header/AuthorLink";
-import HeaderAuthorLinkDefault from "../components/site-header/AuthorLink";
 import { SponsorButton } from "../components/navbar/SponsorButton";
-import SponsorButtonDefault from "../components/navbar/SponsorButton";
 import { SponsorButton as HeaderSponsorButton } from "../components/site-header/SponsorButton";
-import HeaderSponsorButtonDefault from "../components/site-header/SponsorButton";
 import { NavbarActions } from "../components/navbar/NavbarActions";
 import { Button } from "../components/ui/Button";
 import { App } from "../App";
@@ -54,13 +49,9 @@ describe("Report Bug, Sponsor, and Creator buttons Suite", () => {
       expect(screen.getByText("Rishab Manocha")).toBeInTheDocument();
     });
 
-    it("supports default and site-header alias imports", () => {
-      const { container: c1 } = render(<AuthorLinkDefault />);
-      const { container: c2 } = render(<HeaderAuthorLink />);
-      const { container: c3 } = render(<HeaderAuthorLinkDefault />);
-      expect(c1.querySelector("a")).toHaveAttribute("href", "https://github.com/mrishab");
-      expect(c2.querySelector("a")).toHaveAttribute("href", "https://github.com/mrishab");
-      expect(c3.querySelector("a")).toHaveAttribute("href", "https://github.com/mrishab");
+    it("supports site-header alias imports", () => {
+      const { container } = render(<HeaderAuthorLink />);
+      expect(container.querySelector("a")).toHaveAttribute("href", "https://github.com/mrishab");
     });
   });
 
@@ -77,13 +68,9 @@ describe("Report Bug, Sponsor, and Creator buttons Suite", () => {
       expect(screen.getByText("Sponsor")).toBeInTheDocument();
     });
 
-    it("supports default and site-header alias imports", () => {
-      const { container: c1 } = render(<SponsorButtonDefault />);
-      const { container: c2 } = render(<HeaderSponsorButton />);
-      const { container: c3 } = render(<HeaderSponsorButtonDefault />);
-      expect(c1.querySelector("a")).toHaveAttribute("href", "https://ko-fi.com/mrishab");
-      expect(c2.querySelector("a")).toHaveAttribute("href", "https://ko-fi.com/mrishab");
-      expect(c3.querySelector("a")).toHaveAttribute("href", "https://ko-fi.com/mrishab");
+    it("supports site-header alias imports", () => {
+      const { container } = render(<HeaderSponsorButton />);
+      expect(container.querySelector("a")).toHaveAttribute("href", "https://ko-fi.com/mrishab");
     });
   });
 
@@ -214,11 +201,6 @@ describe("Report Bug, Sponsor, and Creator buttons Suite", () => {
 
       // Verify unmount does not throw
       unmount();
-    });
-
-    it("supports default export", () => {
-      render(<BugReportBubbleDefault />);
-      expect(screen.getByText("Report Bug")).toBeInTheDocument();
     });
   });
 

@@ -16,5 +16,3 @@ export function AuthorLink() {
     </a>
   );
 }
-
-export default AuthorLink;

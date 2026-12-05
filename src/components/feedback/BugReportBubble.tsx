@@ -54,5 +54,3 @@ export function BugReportBubble() {
     </button>
   );
 }
-
-export default BugReportBubble;
