@@ -13,7 +13,7 @@ jobs:
       - name: Merge Dependabot PR
         run: |
           if [ "$(gh pr view "$PR_URL" --json state --jq .state)" = "OPEN" ]; then
-            gh pr merge --merge "$PR_URL"
+            gh pr merge --merge "$PR_URL" || echo "merge not possible yet"
           fi
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
